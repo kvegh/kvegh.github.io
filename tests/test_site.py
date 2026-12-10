@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 
 PROJECTS = {
     "aap_autodeploy_configascode", "aiops-selfhealing-demo",
-    "disconnected-windows-patching", "RHEL-sniperpatching",
+    "disconnected-windows-patching", "RHEL-sniperpatching-rhel9",
     "RHEL-ConfigAsCode", "config_exceptions_ng", "automation-orchestrator",
     "ServiceNow-ITSM-Integration", "intelligent-assistant",
     "automation_portal_setup", "Automation_Dashboard", "CMDB-for-AAP",
@@ -24,9 +24,11 @@ WINDOWS_VISUALIZATION = (
     "https://kvegh.github.io/disconnected-windows-patching/demo-with-aap/"
 )
 
+SNIPERPATCHING_VISUALIZATION = "https://kvegh.github.io/RHEL-sniperpatching-rhel9/"
+
 
 PREVIEWS = {
-    "/assets/thumbnails/rhel-sniperpatching.png": "https://kvegh.github.io/RHEL-sniperpatching/",
+    "/assets/thumbnails/rhel-sniperpatching.png": SNIPERPATCHING_VISUALIZATION,
     "/assets/thumbnails/vortex-panic.png": "/assets/thumbnails/vortex-panic.png",
     "/assets/thumbnails/aap-autodeploy.png": "https://kvegh.github.io/aap_autodeploy_configascode/#separation",
     "/assets/thumbnails/aiops-selfhealing.png": "https://kvegh.github.io/aiops-selfhealing-demo/#step=1",
@@ -43,6 +45,7 @@ class Page(HTMLParser):
         self.images = []
         self.current_link = None
         self.styles = []
+        self.scripts = []
         self.ids = set()
         self.text = []
         self.articles = []
@@ -71,6 +74,8 @@ class Page(HTMLParser):
             self.images.append((attributes, self.current_link))
         if tag == "link" and attributes.get("rel") == "stylesheet":
             self.styles.append(attributes["href"])
+        if tag == "script" and "src" in attributes:
+            self.scripts.append(attributes["src"])
         if tag == "meta" and attributes.get("name") == "site-version":
             self.version = attributes.get("content")
 
@@ -127,8 +132,8 @@ def verify(base_url):
         expected_section = "random-code" if project in random_projects else "projects"
         require(section == expected_section, f"Incorrect project section: {project}")
         found.extend(repositories)
-        if project == "RHEL-sniperpatching":
-            require(links.count("https://kvegh.github.io/RHEL-sniperpatching/") == 2,
+        if project == "RHEL-sniperpatching-rhel9":
+            require(links.count(SNIPERPATCHING_VISUALIZATION) == 2,
                     "RHEL Sniperpatching preview and text must link its visualization")
     require(set(found) == expected, "Project repositories missing or duplicated")
     require(WINDOWS_VISUALIZATION in homepage.links, "Canonical Windows visualization missing")
@@ -145,6 +150,16 @@ def verify(base_url):
     require(any(urlsplit(urljoin(base_url, link)).path.rstrip("/") == "/archive"
                 for link in homepage.links), "Homepage archive link missing")
     print(f"PASS homepage: version {version}, author, {len(PROJECTS)} grouped projects, links and styles")
+
+    walkthrough = Page(fetch(SNIPERPATCHING_VISUALIZATION, ""))
+    require("RHEL sniperpatching" in walkthrough.visible_text(),
+            "Sniperpatching destination is not the expected walkthrough")
+    require(walkthrough.styles and walkthrough.scripts,
+            "Sniperpatching walkthrough is missing its styles or scripts")
+    for asset in walkthrough.styles + walkthrough.scripts:
+        require(bool(fetch(SNIPERPATCHING_VISUALIZATION, asset).strip()),
+                f"Sniperpatching walkthrough asset is empty: {asset}")
+    print("PASS sniperpatching destination: walkthrough and linked styles/scripts load")
 
     images = {attributes.get("src"): (attributes, link) for attributes, link in homepage.images}
     require(len(homepage.images) == len(PREVIEWS) and set(images) == set(PREVIEWS),

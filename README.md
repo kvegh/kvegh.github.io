@@ -7,7 +7,7 @@ author name and role.
 
 **Website:** https://kvegh.github.io/
 **Archive:** https://kvegh.github.io/archive/
-**Current homepage version:** 0.2.4
+**Current homepage version:** 0.2.5
 
 The catalogue has two sections, with jump links at the top:
 
@@ -20,7 +20,9 @@ The catalogue has two sections, with jump links at the top:
 All 16 entries link to their repositories. AutoDeploy, AIOps and Windows use
 the three supplied screenshot thumbnails and supported first-step visualization
 links. RHEL Sniperpatching uses the supplied screenshot as a preview, linking
-to its interactive walkthrough alongside the Visualization text link.
+to its [interactive walkthrough](https://kvegh.github.io/RHEL-sniperpatching-rhel9/)
+alongside the Visualization text link. Its repository is now named
+`RHEL-sniperpatching-rhel9`; GitHub Pages does not redirect the old project URL.
 CCNG has laptop/mobile previews that open the full-size screenshots.
 Vortex Panic has a matching thumbnail that opens the full-size supplied screenshot,
 alongside its existing playable GitHub Pages simulation link. Its entry includes
@@ -79,9 +81,11 @@ section navigation, original homepage content and the preserved notes/reference 
 thumbnail destinations, descriptions and served PNG/JPEG bytes against their
 originals in this checkout. It prints `PASS` lines
 and exits zero on success; any failed assertion or HTTP/TLS error exits nonzero.
-The test is read-only and safe to repeat. It does not exercise project demos,
-access AAP or change any remote resource. Checks of external project destinations
-and manual visualization discovery are separate from this deployed-page test.
+The test also fetches the sniperpatching destination and its linked styles and
+scripts, so a repository rename cannot leave its homepage links pointing to a
+missing page unnoticed. It is read-only and safe to repeat. It does not execute
+walkthrough interactions, access AAP or change remote resources. Other external
+project destinations and manual visualization discovery remain separate checks.
 
 Browser layout, screenshots, keyboard interaction and desktop/mobile rendering
 were not tested: the owner chose to proceed without downloading a missing browser.

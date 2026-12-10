@@ -281,3 +281,20 @@ original screenshots with their intended destinations and both walkthrough links
 in the RHEL entry. Independent read-only review found no blockers. The recovered
 original image was visually inspected; homepage browser rendering remains
 unverified under the existing no-installation instruction.
+
+
+## 2026-12-10 13:56 CET — Repair renamed sniperpatching destination
+
+The owner reported the homepage visualization link broken and requested a fix.
+The old GitHub Pages path returned HTTP 404. The repository API confirms the
+project is now named RHEL-sniperpatching-rhel9, and the corresponding public
+walkthrough and JavaScript respond successfully. Update the existing screenshot
+and Visualization links to that verified destination, plus the repository link
+to its canonical name. Preserve the screenshot, layout and other projects.
+
+Homepage patch version 0.2.5 corrects these links. Extend the existing deployed
+HTTP test to check the destination and its linked styles/scripts in addition
+to the homepage link values. Keep manual discovery and the existing publishing
+setup; no scheduler, framework or browser installation is added. This is a
+homepage link repair, with no Ansible, AAP, VM or walkthrough source changes.
+Implementation and publication references will follow verification.
