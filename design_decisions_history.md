@@ -297,4 +297,16 @@ HTTP test to check the destination and its linked styles/scripts in addition
 to the homepage link values. Keep manual discovery and the existing publishing
 setup; no scheduler, framework or browser installation is added. This is a
 homepage link repair, with no Ansible, AAP, VM or walkthrough source changes.
-Implementation and publication references will follow verification.
+Implementation: 28d08e0404a4fca902a80967e6425adf3e2d725d. GitHub Pages run
+48551205172 (pages build and deployment) published that revision successfully;
+deployment completed on 2026-12-10 at 13:59:19 CET. The version-controlled
+homepage HTTP test passed all five groups, including the repaired destination
+and its linked scripts/styles, seven original screenshots, archive and legacy
+notes. Independent read-only review found no blockers.
+
+The downloaded public walkthrough also passed all 17 existing interaction
+checks. Its JavaScript and stylesheet match current walkthrough source; deployed
+HTML retains three older GitHub repository links that redirect to the renamed
+repository. The existing strict source-byte check therefore does not pass;
+this repair does not claim exact current walkthrough source publication. No
+walkthrough or automation source was changed. Browser rendering was not tested.

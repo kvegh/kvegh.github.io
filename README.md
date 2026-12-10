@@ -145,3 +145,11 @@ Version 0.2.4 adds the original sniperpatching screenshot from functional source
 GitHub Pages published that revision on 2026-11-24 at 09:18:32 CET. The deployed
 HTTP check passed all four groups, including all seven original screenshot files
 and their intended links. Browser rendering remains unverified.
+
+Version 0.2.5 repairs the sniperpatching repository and walkthrough URLs after
+the repository rename, from functional source
+[28d08e0](https://github.com/kvegh/kvegh.github.io/commit/28d08e0404a4fca902a80967e6425adf3e2d725d).
+GitHub Pages deployed it on 2026-12-10 at 13:59:19 CET. All five deployed HTTP
+check groups passed, including the linked walkthrough and its required assets.
+The actual public walkthrough files also passed 17 existing interaction checks;
+browser rendering remains unverified.
